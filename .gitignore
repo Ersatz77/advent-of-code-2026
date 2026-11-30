@@ -1,0 +1,8 @@
+# Build directories
+target/
+
+# Visual Studio Code files and folders
+.vscode/
+
+# Puzzle inputs
+input/
