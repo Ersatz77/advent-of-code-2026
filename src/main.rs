@@ -2,12 +2,15 @@ mod solutions;
 mod utility;
 
 use crate::solutions::{Day1, Day2};
-use std::{env, path::Path};
+use std::env;
+use std::path::Path;
 
 fn main() {
     let args: Vec<String> = env::args().collect();
-    
-    let input_root = args.get(1).expect("Expected a path to a folder with inputs!");
+
+    let input_root = args
+        .get(1)
+        .expect("Expected a path to a folder with inputs!");
     let input_root = Path::new(input_root);
 
     // Create solutions

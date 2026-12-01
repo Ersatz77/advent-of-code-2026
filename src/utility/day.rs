@@ -1,7 +1,5 @@
-use std::{
-    path::Path,
-    time::{Duration, Instant},
-};
+use std::path::Path;
+use std::time::{Duration, Instant};
 
 pub struct DayResults {
     pub part_1_output: String,
