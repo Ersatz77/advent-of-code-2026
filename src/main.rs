@@ -1,9 +1,10 @@
 mod solutions;
 mod utility;
 
-use crate::solutions::{Day1, Day2};
 use std::env;
 use std::path::Path;
+
+use crate::solutions::{Day1, Day2};
 
 fn main() {
     let args: Vec<String> = env::args().collect();
