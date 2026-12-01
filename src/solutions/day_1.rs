@@ -29,20 +29,17 @@ impl Day for Day1 {
         let ids = parse_input(&input_root.join("day_1.txt"));
 
         let mut counts: HashMap<i64, usize> = HashMap::new();
-        ids.into_iter().for_each(|id| {
-            counts
-                .entry(id)
-                .and_modify(|value| *value += 1)
-                .or_insert(1);
-        });
+        for id in ids {
+            *counts.entry(id).or_insert(0) += 1;
+        }
 
         let mut sorted_counts: Vec<_> = counts.into_iter().collect();
-        sorted_counts.sort_by_key(|entry| entry.1);
+        sorted_counts.sort_by(|lhs, rhs| rhs.1.cmp(&lhs.1));
 
         let result = sorted_counts
-            .last_chunk::<3>()
-            .map(|chunk| chunk.iter().fold(1, |acc, entry| acc * entry.0))
-            .unwrap();
+            .into_iter()
+            .take(3)
+            .fold(1, |acc, entry| acc * entry.0);
 
         format!("Product of the 3 most common IDs: {:?}", result)
     }
@@ -51,20 +48,17 @@ impl Day for Day1 {
         let ids = parse_input(&input_root.join("day_1.txt"));
 
         let mut counts: HashMap<i64, usize> = HashMap::new();
-        ids.into_iter().for_each(|id| {
-            counts
-                .entry(id)
-                .and_modify(|value| *value += 1)
-                .or_insert(1);
-        });
+        for id in ids {
+            *counts.entry(id).or_insert(0) += 1;
+        }
 
         let mut sorted_counts: Vec<_> = counts.into_iter().collect();
-        sorted_counts.sort_by_key(|entry| entry.1);
+        sorted_counts.sort_by(|lhs, rhs| lhs.1.cmp(&rhs.1));
 
         let result = sorted_counts
-            .first_chunk::<3>()
-            .map(|chunk| chunk.iter().fold(1, |acc, entry| acc * entry.0))
-            .unwrap();
+            .into_iter()
+            .take(3)
+            .fold(1, |acc, entry| acc * entry.0);
 
         format!("Product of the 3 least common IDs: {:?}", result)
     }
