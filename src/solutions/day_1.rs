@@ -28,12 +28,12 @@ impl Day for Day1 {
         let ids = parse_input(&input_root.join("day_1.txt"));
 
         let mut counts: HashMap<i64, usize> = HashMap::new();
-        for id in ids {
+        ids.into_iter().for_each(|id| {
             counts
                 .entry(id)
                 .and_modify(|value| *value += 1)
                 .or_insert(1);
-        }
+        });
 
         let mut sorted_counts: Vec<_> = counts.into_iter().collect();
         sorted_counts.sort_by_key(|entry| entry.1);
@@ -50,12 +50,12 @@ impl Day for Day1 {
         let ids = parse_input(&input_root.join("day_1.txt"));
 
         let mut counts: HashMap<i64, usize> = HashMap::new();
-        for id in ids {
+        ids.into_iter().for_each(|id| {
             counts
                 .entry(id)
                 .and_modify(|value| *value += 1)
                 .or_insert(1);
-        }
+        });
 
         let mut sorted_counts: Vec<_> = counts.into_iter().collect();
         sorted_counts.sort_by_key(|entry| entry.1);
