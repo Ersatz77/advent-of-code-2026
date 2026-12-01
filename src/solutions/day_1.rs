@@ -1,6 +1,7 @@
 use std::collections::HashMap;
+use std::fs::File;
 use std::io::{BufRead, BufReader};
-use std::{fs::File, path::Path};
+use std::path::Path;
 
 use crate::utility::Day;
 
