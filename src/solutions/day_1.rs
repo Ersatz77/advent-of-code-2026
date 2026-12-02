@@ -21,7 +21,7 @@ fn parse_input(path: &Path) -> Vec<i64> {
 pub struct Day1 {}
 
 impl Day for Day1 {
-    fn day_num(&self) -> i32 {
+    fn day(&self) -> i32 {
         1
     }
 
@@ -41,7 +41,7 @@ impl Day for Day1 {
             .take(3)
             .fold(1, |acc, entry| acc * entry.0);
 
-        format!("Product of the 3 most common IDs: {:?}", result)
+        format!("Product of the 3 most common IDs: {result}")
     }
 
     fn part_2(&self, input_root: &Path) -> String {
@@ -60,6 +60,6 @@ impl Day for Day1 {
             .take(3)
             .fold(1, |acc, entry| acc * entry.0);
 
-        format!("Product of the 3 least common IDs: {:?}", result)
+        format!("Product of the 3 least common IDs: {result}")
     }
 }
