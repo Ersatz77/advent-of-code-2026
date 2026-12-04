@@ -3,6 +3,7 @@ target/
 
 # Visual Studio Code files and folders
 .vscode/
+*.code-workspace
 
 # Puzzle inputs
 input/
