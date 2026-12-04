@@ -7,7 +7,7 @@ use crate::utility::Day;
 pub struct Day2 {}
 
 fn parse_input(path: &Path) -> String {
-    let file = File::open(&path).unwrap();
+    let file = File::open(path).unwrap();
     let reader = BufReader::new(file);
     reader.lines().next().unwrap().unwrap()
 }

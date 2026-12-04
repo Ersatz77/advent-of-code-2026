@@ -6,7 +6,7 @@ use std::path::Path;
 use crate::utility::{Day, Point};
 
 fn parse_input(path: &Path) -> HashSet<Point> {
-    let file = File::open(&path).unwrap();
+    let file = File::open(path).unwrap();
     let reader = BufReader::new(file);
 
     let mut trees = HashSet::new();

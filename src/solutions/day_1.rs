@@ -6,7 +6,7 @@ use std::path::Path;
 use crate::utility::Day;
 
 fn parse_input(path: &Path) -> Vec<i64> {
-    let file = File::open(&path).unwrap();
+    let file = File::open(path).unwrap();
     let reader = BufReader::new(file);
 
     let mut ids = Vec::new();
