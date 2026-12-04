@@ -68,7 +68,7 @@ impl Day for Day3 {
             }
         }
 
-        format!("Number of trees in a square: {squares}")
+        format!("Number of trees forming a square: {squares}")
     }
 
     fn part_2(&self, input_root: &Path) -> String {
@@ -88,6 +88,6 @@ impl Day for Day3 {
             }
         }
 
-        format!("Number of trees in a square: {squares}")
+        format!("Number of trees forming a square: {squares}")
     }
 }
