@@ -134,14 +134,19 @@ impl Day for Day6 {
             }
         }
 
-        let [light_1, light_2, light_3, light_2026] =
-            [1, 2, 3, 2026].map(|light| lights_to_find[&light]);
+        let mut light_1 = *lights_to_find.get(&1).unwrap();
+        let mut light_2 = *lights_to_find.get(&2).unwrap();
+        let mut light_3 = *lights_to_find.get(&3).unwrap();
+        let mut light_2026 = *lights_to_find.get(&2026).unwrap();
 
         let should_swap = !(light_2.x < light_1.x && light_1.x < light_3.x
             || light_3.x < light_1.x && light_1.x < light_2.x);
-        let [light_1, light_2, light_3, light_2026] = [light_1, light_2, light_3, light_2026]
-            .map(|p| if should_swap { Point::new(p.y, p.x) } else { p });
-
+        if should_swap {
+            light_1 = Point::new(light_1.y, light_1.x);
+            light_2 = Point::new(light_2.y, light_2.x);
+            light_3 = Point::new(light_3.y, light_3.x);
+            light_2026 = Point::new(light_2026.y, light_2026.x);
+        }
         let sign_x = if light_2.x < light_1.x { 1 } else { -1 };
         let sign_y = if light_1.y < light_3.y { 1 } else { -1 };
 
