@@ -4,7 +4,7 @@ mod utility;
 use std::env;
 use std::path::Path;
 
-use crate::solutions::{Day1, Day2, Day3, Day4, Day5, Day6};
+use crate::solutions::{Day1, Day2, Day3, Day4, Day5, Day6, Day7, Day8};
 
 fn main() {
     let args: Vec<String> = env::args().collect();
@@ -22,6 +22,8 @@ fn main() {
     solutions.push(Box::new(Day4 {}));
     solutions.push(Box::new(Day5 {}));
     solutions.push(Box::new(Day6 {}));
+    solutions.push(Box::new(Day7 {}));
+    solutions.push(Box::new(Day8 {}));
 
     // Run solutions
     print!("Advent of Code 2026\n{}\n", "-".repeat(80));

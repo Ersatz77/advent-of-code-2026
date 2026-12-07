@@ -6,6 +6,8 @@ mod day_3;
 mod day_4;
 mod day_5;
 mod day_6;
+mod day_7;
+mod day_8;
 
 pub use crate::solutions::day_1::*;
 pub use crate::solutions::day_2::*;
@@ -13,3 +15,5 @@ pub use crate::solutions::day_3::*;
 pub use crate::solutions::day_4::*;
 pub use crate::solutions::day_5::*;
 pub use crate::solutions::day_6::*;
+pub use crate::solutions::day_7::*;
+pub use crate::solutions::day_8::*;
