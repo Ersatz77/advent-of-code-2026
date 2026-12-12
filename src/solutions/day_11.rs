@@ -73,68 +73,6 @@ impl Instruction {
     }
 }
 
-fn parse_input(path: &Path) -> Vec<Instruction> {
-    let file = File::open(path).unwrap();
-    let reader = BufReader::new(file);
-
-    let mut program = Vec::<Instruction>::new();
-    for line in reader.lines() {
-        let line = line.unwrap();
-        let (_, line) = line.split_once(" = ").unwrap();
-        let parts: Vec<_> = line.split(" ").collect();
-
-        match parts.as_slice() {
-            &["acc", "+", value] => {
-                let value: i64 = value.trim().parse().unwrap();
-                program.push(Instruction::Add(value));
-            }
-            &[value, "-", "acc"] => {
-                let value: i64 = value.trim().parse().unwrap();
-                program.push(Instruction::SubtractFrom(value));
-            }
-            &["acc", "+", value, "if", "acc", ">", compare_to] => {
-                let value: i64 = value.trim().parse().unwrap();
-                let compare_to: i64 = compare_to.trim().parse().unwrap();
-                program.push(Instruction::AddIf {
-                    value,
-                    comparison: Condition::GreaterThan,
-                    compare_to,
-                });
-            }
-            &["acc", "+", value, "if", "acc", "<", compare_to] => {
-                let value: i64 = value.trim().parse().unwrap();
-                let compare_to: i64 = compare_to.trim().parse().unwrap();
-                program.push(Instruction::AddIf {
-                    value,
-                    comparison: Condition::LessThan,
-                    compare_to,
-                });
-            }
-            &[value, "-", "acc", "if", "acc", ">", compare_to] => {
-                let value: i64 = value.trim().parse().unwrap();
-                let compare_to: i64 = compare_to.trim().parse().unwrap();
-                program.push(Instruction::SubtractFromIf {
-                    value,
-                    comparison: Condition::GreaterThan,
-                    compare_to,
-                });
-            }
-            &[value, "-", "acc", "if", "acc", "<", compare_to] => {
-                let value: i64 = value.trim().parse().unwrap();
-                let compare_to: i64 = compare_to.trim().parse().unwrap();
-                program.push(Instruction::SubtractFromIf {
-                    value,
-                    comparison: Condition::LessThan,
-                    compare_to,
-                });
-            }
-            _ => {}
-        }
-    }
-
-    program
-}
-
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 struct Range {
     high: i64,
@@ -210,7 +148,7 @@ impl Range {
 
     fn merge_into(ranges: &mut [Self], out: &mut Vec<Self>) {
         out.clear();
-        
+
         if ranges.is_empty() {
             return;
         }
@@ -229,6 +167,68 @@ impl Range {
             }
         }
     }
+}
+
+fn parse_input(path: &Path) -> Vec<Instruction> {
+    let file = File::open(path).unwrap();
+    let reader = BufReader::new(file);
+
+    let mut program = Vec::<Instruction>::new();
+    for line in reader.lines() {
+        let line = line.unwrap();
+        let (_, line) = line.split_once(" = ").unwrap();
+        let parts: Vec<_> = line.split(" ").collect();
+
+        match parts.as_slice() {
+            &["acc", "+", value] => {
+                let value: i64 = value.trim().parse().unwrap();
+                program.push(Instruction::Add(value));
+            }
+            &[value, "-", "acc"] => {
+                let value: i64 = value.trim().parse().unwrap();
+                program.push(Instruction::SubtractFrom(value));
+            }
+            &["acc", "+", value, "if", "acc", ">", compare_to] => {
+                let value: i64 = value.trim().parse().unwrap();
+                let compare_to: i64 = compare_to.trim().parse().unwrap();
+                program.push(Instruction::AddIf {
+                    value,
+                    comparison: Condition::GreaterThan,
+                    compare_to,
+                });
+            }
+            &["acc", "+", value, "if", "acc", "<", compare_to] => {
+                let value: i64 = value.trim().parse().unwrap();
+                let compare_to: i64 = compare_to.trim().parse().unwrap();
+                program.push(Instruction::AddIf {
+                    value,
+                    comparison: Condition::LessThan,
+                    compare_to,
+                });
+            }
+            &[value, "-", "acc", "if", "acc", ">", compare_to] => {
+                let value: i64 = value.trim().parse().unwrap();
+                let compare_to: i64 = compare_to.trim().parse().unwrap();
+                program.push(Instruction::SubtractFromIf {
+                    value,
+                    comparison: Condition::GreaterThan,
+                    compare_to,
+                });
+            }
+            &[value, "-", "acc", "if", "acc", "<", compare_to] => {
+                let value: i64 = value.trim().parse().unwrap();
+                let compare_to: i64 = compare_to.trim().parse().unwrap();
+                program.push(Instruction::SubtractFromIf {
+                    value,
+                    comparison: Condition::LessThan,
+                    compare_to,
+                });
+            }
+            _ => {}
+        }
+    }
+
+    program
 }
 
 pub struct Day11 {}
